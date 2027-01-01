@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recife 2027 · onde ficar, passear e comer</title>
+<meta name="description" content="Hospedagens, praias, passeios e restaurantes de Recife e Olinda, com fotos, para escolher juntos.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#123a8c">
+<meta property="og:title" content="Recife 2027">
+<meta property="og:description" content="Onde ficar, praias, passeios e restaurantes, com fotos. Marquem o que querem.">
+<meta property="og:image" content="https://henryymatsumoto-beep.github.io/viagem-recife-2027/fotos/capa.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3A13 13 0 0 0 3 16h26A13 13 0 0 0 16 3z' fill='%23e23b2e'/%3E%3Cpath d='M16 3a22 22 0 0 0-5 13h10a22 22 0 0 0-5-13z' fill='%23ffc62b'/%3E%3Cpath d='M15 16h2v9a3 3 0 0 1-6 0h2a1 1 0 0 0 2 0z' fill='%23123a8c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --azul:#123a8c;--azul-claro:#dfe8fb;--vermelho:#d2301f;--amarelo:#ffc62b;--verde:#00755a;
+  --fundo:#f6f8fc;--folha:#fdfefe;--tinta:#131b2e;--tinta2:#47526b;--linha:#d5dceb;
+  --cor:var(--azul);--sobre:#fdfefe;
+  --e1:4px;--e2:8px;--e3:12px;--e4:16px;--e5:24px;--e6:32px;--e7:48px;--e8:72px;
+  --saida:cubic-bezier(.22,1,.36,1);
+}
+body[data-aba=ficar]{--cor:var(--azul)}
+body[data-aba=praias]{--cor:var(--verde)}
+body[data-aba=passear]{--cor:var(--vermelho)}
+body[data-aba=comer]{--cor:#8a5200}
+body[data-aba=lista]{--cor:var(--tinta)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:400 16px/1.5 'Hanken Grotesk',sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+body.travado{overflow:hidden}
+img{display:block;max-width:100%}
+select{font:inherit}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+a{color:var(--cor)}
+h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
+h1,h2,.pos{font-family:'Dela Gothic One',sans-serif}
+p{margin:0}
+:focus-visible{outline:3px solid var(--amarelo);outline-offset:2px}
+.miolo{max-width:1240px;margin:0 auto;padding-inline:var(--e4)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* capa */
+.capa{position:relative;color:#fdfefe;background:var(--azul);overflow:hidden}
+.capa>img{width:100%;height:clamp(300px,54svh,560px);object-fit:cover;object-position:50% 60%}
+.capa .texto{position:absolute;inset:auto 0 0;padding:110px 0 var(--e5);background:linear-gradient(transparent,rgba(9,18,46,.84))}
+.capa h1{font-size:clamp(4rem,19vw,10.5rem);line-height:.84;letter-spacing:-.02em;margin-left:-.04em}
+.capa p{margin-top:var(--e3);max-width:46ch;font-size:clamp(1rem,2.4vw,1.2rem)}
+.fitas{display:grid;grid-template-columns:3fr 1fr 2fr 1fr;height:10px}
+.fitas i:nth-child(1){background:var(--vermelho)}.fitas i:nth-child(2){background:var(--amarelo)}.fitas i:nth-child(3){background:var(--verde)}.fitas i:nth-child(4){background:var(--azul)}
+
+/* navegacao: embaixo no celular, no topo no computador */
+.abas{position:fixed;inset:auto 0 0;z-index:20;background:var(--folha);border-top:1px solid var(--linha);padding-bottom:env(safe-area-inset-bottom)}
+.abas .miolo{display:grid;grid-template-columns:repeat(5,1fr);padding-inline:0}
+.abas button{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:600;color:var(--tinta2);position:relative}
+.abas svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.abas button[aria-current=page]{color:var(--cor)}
+.abas button[aria-current=page]:before{content:"";position:absolute;inset:-1px 18% auto;height:4px;background:var(--cor)}
+.abas .qt{position:absolute;top:7px;left:calc(50% + 7px);min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--vermelho);color:#fdfefe;font-size:12px;line-height:19px;font-weight:700}
+.abas .qt:empty{display:none}
+
+/* cabecalho de secao e filtros */
+.cab{padding-block:var(--e6) var(--e4)}
+.cab h2{font-size:clamp(1.9rem,6.4vw,3.4rem);line-height:1;color:var(--cor)}
+.cab p{margin-top:var(--e3);max-width:64ch;color:var(--tinta2)}
+.filtros{position:sticky;top:0;z-index:10;background:var(--fundo);border-bottom:1px solid var(--linha)}
+.trilho{display:flex;gap:var(--e2);overflow-x:auto;scrollbar-width:none;padding-block:var(--e2);margin-inline:calc(var(--e4)*-1);padding-inline:var(--e4)}
+.trilho::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:0 var(--e4);border:1.5px solid var(--linha);border-radius:22px;background:var(--folha);font-weight:600;font-size:15px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--cor);border-color:var(--cor);color:#fdfefe}
+.trilho .sep{flex:none;width:1px;background:var(--linha);margin-block:8px}
+select.chip{appearance:none;color:var(--tinta);padding-right:34px;background:var(--folha) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2347526b' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center/12px}
+.conta{padding-top:var(--e3);font-size:14px;color:var(--tinta2)}
+
+/* palpites rapidos */
+.palpites{display:grid;gap:0;margin-top:var(--e4);border-top:2px solid var(--cor)}
+.palpites button{display:grid;grid-template-columns:72px 1fr auto;gap:var(--e3);align-items:center;text-align:left;padding-block:var(--e3);border-bottom:1px solid var(--linha);min-width:0}
+.palpites img{width:72px;height:56px;object-fit:cover;border-radius:6px}
+.palpites small{display:block;color:var(--tinta2);font-size:14px}
+.palpites b{display:block;line-height:1.25}
+.palpites .num{font-weight:700}
+
+/* hospedagens */
+.casas{display:grid;gap:var(--e6);padding-block:var(--e4) var(--e7)}
+.casa{position:relative;min-width:0}
+.fotos{position:relative;border-radius:10px;overflow:hidden;background:var(--azul-claro)}
+.desliza{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.desliza::-webkit-scrollbar{display:none}
+.desliza img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always;cursor:pointer}
+.qualfoto{position:absolute;right:10px;bottom:10px;padding:2px 9px;border-radius:12px;background:rgba(9,18,46,.72);color:#fdfefe;font-size:13px;font-weight:600;pointer-events:none}
+.seta{display:none}
+.selo{position:absolute;left:0;top:14px;padding:5px 12px 5px 10px;background:var(--cor);color:#fdfefe;font-weight:700;font-size:14px;border-radius:0 6px 6px 0;pointer-events:none}
+.salvar{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:50%;background:var(--folha);display:grid;place-items:center;z-index:2;transition:transform .25s var(--saida)}
+.salvar:active{transform:scale(.88)}
+.salvar svg{width:23px;height:23px;fill:none;stroke:var(--tinta);stroke-width:2;stroke-linejoin:round}
+.salvar[aria-pressed=true] svg{fill:var(--vermelho);stroke:var(--vermelho)}
+.abre{display:block;width:100%;text-align:left;padding-top:var(--e3)}
+.linha1{display:flex;gap:var(--e3);align-items:baseline}
+.pos{font-size:1.35rem;line-height:1;color:var(--cor);flex:none}
+.casa h3{font-size:1.2rem;line-height:1.2;font-weight:700;flex:1;min-width:0}
+.nota{font-weight:700;white-space:nowrap}
+.casa .onde{color:var(--tinta2);font-size:15px;margin-top:2px}
+.casa .frase{margin-top:var(--e1)}
+.preco{margin-top:var(--e2);display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.preco b{font-size:1.25rem}
+.preco span{color:var(--tinta2);font-size:14px}
+
+/* lugares: parede de fotos */
+.grupo{padding-top:var(--e5)}
+.grupo>h3{font-size:1.35rem;font-weight:700;padding-bottom:var(--e3)}
+.parede{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e5) var(--e3)}
+.lugar{position:relative;min-width:0}
+.lugar .foto{display:block;width:100%;border-radius:10px;overflow:hidden;background:var(--azul-claro)}
+.lugar .foto img{width:100%;aspect-ratio:1;object-fit:cover}
+.lugar.grande{grid-column:1/-1}
+.lugar.grande .foto img{aspect-ratio:16/10}
+.lugar .abre{padding-top:var(--e2)}
+.lugar b{display:block;line-height:1.22;font-size:1.02rem}
+.lugar.grande b{font-size:1.25rem}
+.lugar small{display:block;color:var(--tinta2);font-size:14px;line-height:1.35;margin-top:3px}
+.lugar .vale{color:var(--cor);font-weight:700}
+.secao{padding-bottom:var(--e7)}
+
+/* bom saber */
+.saber{background:var(--cor);color:#fdfefe;border-radius:10px;padding:var(--e1) var(--e4);margin-top:var(--e4)}
+.saber details+details{border-top:1px solid #4f9f8a}
+.saber summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:var(--e3);font-weight:700;cursor:pointer;list-style:none}
+.saber summary::-webkit-details-marker{display:none}
+.saber summary:after{content:"+";font-size:1.5rem;font-weight:400;line-height:1}
+.saber details[open] summary:after{content:"–"}
+.saber .saber-p{color:#fdfefe;margin:0;padding-bottom:var(--e4);max-width:68ch}
+
+/* lista salva */
+.vazio{padding-block:var(--e5);max-width:52ch}
+.acoes{display:flex;flex-wrap:wrap;gap:var(--e2);margin-top:var(--e4)}
+.btn{min-height:48px;padding:0 var(--e5);border-radius:24px;background:var(--cor);color:#fdfefe;font-weight:700;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn.leve{background:none;color:var(--cor);box-shadow:inset 0 0 0 2px var(--cor)}
+.recebida{background:var(--amarelo);border-radius:10px;padding:var(--e4);margin-top:var(--e4)}
+
+/* ficha */
+dialog{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;height:94dvh;max-height:94dvh;background:var(--folha);color:var(--tinta);border-radius:16px 16px 0 0;overflow:hidden}
+dialog::backdrop{background:rgba(9,18,46,.66)}
+dialog[open]{animation:sobe .42s var(--saida)}
+@keyframes sobe{from{transform:translateY(60px);opacity:0}}
+.ficha{outline:0;height:100%;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.ficha .fotos{border-radius:0}
+.fechar{position:absolute;left:10px;top:10px;z-index:3;width:44px;height:44px;border-radius:50%;background:var(--folha);display:grid;place-items:center}
+.fechar svg{width:20px;height:20px;stroke:var(--tinta);stroke-width:2.4;stroke-linecap:round}
+.corpo{padding:var(--e5) var(--e4)}
+.corpo .tipo{color:var(--cor);font-weight:700}
+.corpo h2{font-size:clamp(1.55rem,5.5vw,2.2rem);line-height:1.08;margin-top:var(--e1)}
+.corpo .texto{margin-top:var(--e4);max-width:65ch;font-size:1.05rem}
+.corpo .aviso{margin-top:var(--e4);padding:var(--e3) var(--e4);background:#fff0c2;border-radius:8px;max-width:65ch}
+dl{margin:var(--e5) 0 0;border-top:1px solid var(--linha)}
+dl div{display:grid;grid-template-columns:104px 1fr;gap:var(--e3);padding-block:var(--e3);border-bottom:1px solid var(--linha)}
+dt{color:var(--tinta2);font-size:15px}
+dd{margin:0;overflow-wrap:anywhere}
+.mapa{width:100%;height:230px;border:0;border-radius:10px;margin-top:var(--e5);background:var(--azul-claro)}
+.cred{margin-top:var(--e4);font-size:13px;color:var(--tinta2);overflow-wrap:anywhere}
+.barra{position:absolute;inset:auto 0 0;display:flex;gap:var(--e2);padding:var(--e3) var(--e4) calc(var(--e3) + env(safe-area-inset-bottom));background:var(--folha);border-top:1px solid var(--linha)}
+.barra .btn{flex:1;padding-inline:var(--e3);text-align:center;line-height:1.15}
+footer{border-top:1px solid var(--linha);padding-block:var(--e5) var(--e6);color:var(--tinta2);font-size:14px}
+footer p{max-width:75ch}footer p+p{margin-top:var(--e2)}
+.aviso-rapido{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--tinta);color:#fdfefe;padding:10px 18px;border-radius:22px;font-weight:600;z-index:40;transition:.3s var(--saida);white-space:nowrap}
+.aviso-rapido.on{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:640px){
+  .casas{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--e5)}
+  .parede{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--e4)}
+  .lugar.grande{grid-column:span 2}
+  .lugar.grande .foto img{aspect-ratio:auto;height:100%;min-height:0}
+  .lugar.grande .foto{aspect-ratio:2.06/1}
+  .palpites{grid-template-columns:repeat(2,1fr);column-gap:var(--e5)}
+}
+@media (min-width:900px){
+  body{padding-bottom:0}
+  .miolo{padding-inline:var(--e6)}
+  .trilho{margin-inline:0;padding-inline:0}
+  .abas{position:sticky;inset:0 0 auto;border-top:0;border-bottom:1px solid var(--linha)}
+  .abas .miolo{display:flex;gap:var(--e6);padding-inline:var(--e6)}
+  .abas button{flex-direction:row;gap:var(--e2);font-size:16px;min-height:60px}
+  .abas button[aria-current=page]:before{inset:auto 0 -1px}
+  .abas .qt{position:static}
+  .filtros{top:60px}
+  .casas{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:var(--e7)}
+  .casa:first-child{grid-column:span 2}
+  .casa:first-child .desliza img{aspect-ratio:2.08/1}
+  .parede{grid-template-columns:repeat(4,minmax(0,1fr))}
+  dialog{margin:auto;width:min(860px,92vw);height:auto;max-height:90dvh;border-radius:14px}
+  dialog .ficha{max-height:90dvh}
+  .ficha .desliza img{aspect-ratio:auto;height:min(46vh,440px)}
+  .corpo{padding:var(--e5) var(--e6)}
+  .barra{padding-inline:var(--e6)}
+  .barra .btn{flex:none;padding-inline:var(--e5)}
+  .aviso-rapido{bottom:32px}
+}
+@media (hover:hover){
+  .seta{display:grid;place-items:center;position:absolute;top:50%;margin-top:-20px;width:40px;height:40px;border-radius:50%;background:var(--folha);opacity:0;transition:opacity .2s;z-index:2}
+  .seta svg{width:16px;height:16px;fill:none;stroke:var(--tinta);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .seta.ant{left:10px}.seta.prox{right:10px}
+  .fotos:hover .seta,.seta:focus-visible{opacity:1}
+  .chip:hover{border-color:var(--cor)}
+  .lugar .foto img{transition:transform .6s var(--saida)}
+  .lugar:hover .foto img{transform:scale(1.04)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-aba="ficar">
+<header class="capa">
+  <img src="fotos/capa.jpg" alt="Centro do Recife visto do alto, com o rio Capibaribe e o mar" width="1599" height="1059" fetchpriority="high">
+  <div class="texto"><div class="miolo"><h1>Recife</h1><p>Onde ficar, praias, passeios e restaurantes. Toquem no coração do que gostarem e decidam depois.</p></div></div>
+</header>
+<div class="fitas" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<nav class="abas" aria-label="Seções"><div class="miolo" id="abas"></div></nav>
+<main id="tela"></main>
+<footer><div class="miolo">
+  <p><b>Preços.</b> Hospedagem: valor real visto em 01/01/2027 no Airbnb e no Booking para 2 pessoas, de 13 a 17 de abril de 2027 (4 noites), com taxas. Muda com a data, então confiram no anúncio. Passeios e restaurantes são estimativas de fontes de 2025 e 2026.</p>
+  <p><b>Fotos.</b> De cada anúncio (Airbnb e Booking), do Google Maps e do Wikimedia Commons, com crédito dentro de cada ficha. Capa: <a href="https://commons.wikimedia.org/wiki/File:Antonio_Vaz_island_-_Recife,_Pernambuco,_Brazil.jpg" target="_blank" rel="noopener">Portal da Copa/ME</a>, CC BY 3.0 br.</p>
+</div></footer>
+<dialog id="ficha" aria-label="Detalhes"></dialog>
+<div class="aviso-rapido" id="aviso" role="status"></div>
+<script src="dados.js"></script>
+<script>
+const {hosp,praias,pontos,comer,saber}=window.DADOS;
+const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rs=n=>'R$ '+Math.round(n).toLocaleString('pt-BR');
+const ic={
+ ficar:'<path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 16h18M6 10V7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v3"/>',
+ praias:'<path d="M4 11a8 8 0 0 1 15-3zM11 9l4 11M3 20h18"/>',
+ passear:'<path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/>',
+ comer:'<path d="M7 3v7a2 2 0 0 1-4 0V3M5 12v9M17 21v-7h-3V7c0-2.500 1.500-4 3-4z"/>',
+ lista:'<path d="M12 20s-7.500-4.700-7.500-10A4.300 4.300 0 0 1 12 7.300 4.300 4.300 0 0 1 19.500 10c0 5.300-7.500 10-7.500 10z"/>'};
+const ABAS=[['ficar','Ficar'],['praias','Praias'],['passear','Passear'],['comer','Comer'],['lista','Nossa lista']];
+const svg=(k)=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg>`;
+const todos=new Map();
+hosp.forEach(x=>todos.set(x.id,{...x,aba:'ficar'}));
+praias.forEach(x=>todos.set(x.id,{...x,aba:'praias'}));
+pontos.forEach(x=>todos.set(x.id,{...x,aba:'passear'}));
+comer.forEach(x=>todos.set(x.id,{...x,aba:'comer'}));
+
+/* estado */
+let salvos=new Set();
+try{salvos=new Set(JSON.parse(localStorage.getItem('recife-salvos')||'[]').filter(i=>todos.has(i)))}catch{}
+const guarda=()=>{try{localStorage.setItem('recife-salvos',JSON.stringify([...salvos]))}catch{}};
+let recebida=[];
+const est={aba:'ficar',ficar:{tipo:'Todos',regiao:'Recife e Olinda',ordem:'rank'},praias:{cat:'Todos'},passear:{cat:'Todos'},comer:{cat:'Todos'}};
+const rolagem={};
+
+const coracao=id=>`<button class="salvar" data-salvar="${id}" aria-pressed="${salvos.has(id)}" aria-label="Salvar na nossa lista">${svg('lista')}</button>`;
+const img=(f,alt,extra='')=>`<img src="${esc(f.u||f)}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" ${extra}>`;
+const galeria=(x,abre)=>`<div class="fotos"><div class="desliza" ${abre?`data-abre="${x.id}"`:''}>${x.fotos.map((f,i)=>img(f,`${x.nome}, foto ${i+1}`)).join('')}</div>
+  ${x.fotos.length>1?`<button class="seta ant" aria-label="Foto anterior"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></button><button class="seta prox" aria-label="Próxima foto"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></button><span class="qualfoto">1/${x.fotos.length}</span>`:''}`;
+const tipoCompleto=x=>x.site==='Airbnb'?`${x.tipo} no Airbnb`:x.tipo;
+
+function cartaoCasa(x){
+  return `<article class="casa">${galeria(x,true)}<span class="selo">${esc(tipoCompleto(x))}</span></div>${coracao(x.id)}
+  <button class="abre" data-abre="${x.id}"><span class="linha1"><span class="pos">${x.rank}</span><h3>${esc(x.nome)}</h3><span class="nota num">★ ${esc(x.nota)}</span></span>
+  <p class="onde">${esc(x.regiao)}, ${esc(x.praia)}</p><p class="frase">${esc(x.frase)}</p>
+  <p class="preco"><b class="num">${rs(x.diaria)}</b><span>a noite para dois · <span class="num">${rs(x.total)}</span> por 4 noites${x.cafe?' · com café':''}</span></p></button></article>`;
+}
+function cartaoLugar(x,grande){
+  const sub=x.aba==='comer'?`${esc(x.estilo[0].toUpperCase()+x.estilo.slice(1))} · ${esc(x.regiao)}`:esc(x.regiao);
+  return `<article class="lugar${grande?' grande':''}"><button class="foto" data-abre="${x.id}" tabindex="-1" aria-hidden="true">${img(x.fotos[0]||'',x.nome)}</button>${coracao(x.id)}
+  <button class="abre" data-abre="${x.id}"><b>${esc(x.nome)}</b><small>${x.nota>=5?'<span class="vale">Imperdível</span> · ':''}${sub}</small>${grande?`<small>${esc(x.frase)}</small>`:''}</button></article>`;
+}
+const chip=(g,v,on)=>`<button class="chip" data-f="${g}" data-v="${esc(v)}" aria-pressed="${on}">${esc(v)}</button>`;
+
+function telaFicar(){
+  const f=est.ficar;
+  let l=hosp.filter(x=>(f.tipo==='Todos'||(f.tipo==='Airbnb'?x.site==='Airbnb':f.tipo==='Hotel'?x.tipo==='Hotel':/Pousada|Hostel/.test(x.tipo)))
+    &&(f.regiao==='Todas as regiões'||(f.regiao==='Recife e Olinda'?x.regiao!=='Porto de Galinhas':x.regiao===f.regiao)));
+  if(f.ordem==='preco')l=[...l].sort((a,b)=>a.total-b.total);
+  if(f.ordem==='nota')l=[...l].sort((a,b)=>nota10(b)-nota10(a));
+  const op=(v,t)=>`<option value="${v}" ${f.ordem===v?'selected':''}>${t}</option>`;
+  const regs=['Recife e Olinda','Boa Viagem','Pina','Recife Antigo','Olinda','Porto de Galinhas','Todas as regiões'];
+  const pal=window.DADOS.palpites.map(([id,t])=>{const x=todos.get(id);return `<button data-abre="${id}">${img(x.fotos[0],'')}<span><small>${esc(t)}</small><b>${esc(x.nome)}</b></span><span class="num">${rs(x.diaria)}</span></button>`}).join('');
+  return `<div class="miolo cab"><h2>Onde ficar</h2><p>Em ordem de preferência: pesei localização, nota dos hóspedes, fotos e preço. Para praia e passeio juntos, Boa Viagem e Pina são a melhor base.</p><div class="palpites">${pal}</div></div>
+  <div class="filtros"><div class="miolo"><div class="trilho">
+  <select class="chip" data-sel="regiao" aria-label="Região">${regs.map(r=>`<option ${r===f.regiao?'selected':''}>${r}</option>`).join('')}</select>
+  ${['Todos','Hotel','Airbnb','Pousada e hostel'].map(v=>chip('tipo',v,f.tipo===v)).join('')}<span class="sep"></span>
+  <select class="chip" data-sel="ordem" aria-label="Ordenar">${op('rank','Minha ordem')}${op('preco','Mais barato')}${op('nota','Melhor nota')}</select></div></div></div>
+  <div class="miolo"><p class="conta">${l.length} ${l.length===1?'opção':'opções'}</p><div class="casas">${l.map(cartaoCasa).join('')||'<p class="vazio">Nada com esse filtro. Troquem a região ou o tipo.</p>'}</div></div>`;
+}
+const nota10=x=>parseFloat(x.nota.replace(',','.'))*(10/x.base);
+
+function telaLugares(aba,lista,titulo,texto,extra=''){
+  const f=est[aba],cats=[...new Set(lista.map(x=>x.categoria))];
+  const vis=f.cat==='Todos'?cats:[f.cat];
+  const ord=a=>[...a].sort((x,y)=>y.nota-x.nota);
+  return `<div class="miolo cab"><h2>${titulo}</h2><p>${texto}</p>${extra}</div>
+  <div class="filtros"><div class="miolo"><div class="trilho">${['Todos',...cats].map(v=>chip('cat',v,f.cat===v)).join('')}</div></div></div>
+  <div class="miolo secao">${vis.map(c=>{const g=ord(lista.filter(x=>x.categoria===c)).map(x=>todos.get(x.id));
+    return `<section class="grupo"><h3>${esc(c)}</h3><div class="parede">${g.map((x,i)=>cartaoLugar(x,i===0)).join('')}</div></section>`}).join('')}</div>`;
+}
+function telaLista(){
+  const bloco=(ids)=>ABAS.slice(0,4).map(([a,n])=>{const g=ids.map(i=>todos.get(i)).filter(x=>x&&x.aba===a);
+    return g.length?`<section class="grupo"><h3>${n}</h3><div class="parede">${g.map(x=>x.aba==='ficar'?cartaoLugar({...x,nota:0,frase:'',regiao:`${x.regiao} · ${rs(x.diaria)} a noite`}):cartaoLugar(x)).join('')}</div></section>`:''}).join('');
+  const ids=[...salvos],novos=recebida.filter(i=>!salvos.has(i));
+  return `<div class="miolo cab"><h2>Nossa lista</h2><p>${ids.length?`${ids.length} ${ids.length===1?'item salvo':'itens salvos'} neste aparelho. Mandem o link para a outra pessoa ver e juntar com a dela.`:'O que vocês marcarem com o coração aparece aqui.'}</p>
+  ${recebida.length?`<div class="recebida"><b>Vocês receberam uma lista com ${recebida.length} ${recebida.length===1?'item':'itens'}.</b> ${novos.length?`${novos.length} ${novos.length===1?'ainda não está':'ainda não estão'} na sua.<div class="acoes"><button class="btn" id="juntar">Juntar com a minha</button></div>`:'Tudo já está na sua.'}</div>`:''}
+  ${ids.length?`<div class="acoes"><button class="btn" id="mandar">Mandar a lista</button><button class="btn leve" id="limpar">Limpar tudo</button></div>`:`<div class="acoes"><button class="btn" data-ir="ficar">Ver hospedagens</button></div>`}</div>
+  <div class="miolo secao">${bloco(ids)}${novos.length?`<div class="cab"><h3><b>Da lista recebida</b></h3></div>${bloco(novos)}`:''}</div>`;
+}
+function telaPraias(){
+  return telaLugares('praias',praias,'Praias e bate-voltas','O litoral mais bonito fica fora da cidade, ao sul. Dá para ir e voltar no mesmo dia. Toquem na foto para ver tempo de carro, maré e custo.',
+   `<div class="saber">${saber.map(s=>`<details><summary>${esc(s[0])}</summary><p class="saber-p">${esc(s[1])}</p></details>`).join('')}</div>`);
+}
+const telas={ficar:telaFicar,praias:telaPraias,
+ passear:()=>telaLugares('passear',pontos,'O que visitar','Recife Antigo e Olinda rendem um dia cada. Os museus Brennand pedem meio dia. Marquem tudo que interessar e depois a gente monta o roteiro.'),
+ comer:()=>telaLugares('comer',comer,'Onde comer','Do caldinho de boteco ao jantar especial. A nota em cada ficha é a do Google.'),lista:telaLista};
+
+function navega(){
+  $('#abas').innerHTML=ABAS.map(([k,n])=>`<button data-ir="${k}" ${est.aba===k?'aria-current="page"':''}>${svg(k)}${k==='lista'?'Lista':n}${k==='lista'?`<span class="qt">${salvos.size||''}</span>`:''}</button>`).join('');
+}
+function pinta(){document.body.dataset.aba=est.aba;navega();$('#tela').innerHTML=telas[est.aba]();ligaFotos($('#tela'))}
+function topoTela(){return $('#tela').getBoundingClientRect().top+scrollY-(innerWidth>=900?60:0)}
+function vai(aba){
+  if(aba!==est.aba)rolagem[est.aba]=scrollY;
+  const mesma=aba===est.aba;est.aba=aba;pinta();
+  try{history.replaceState(null,'','#'+aba)}catch{}
+  scrollTo(0,mesma?topoTela():(rolagem[aba]??topoTela()));
+}
+function ligaFotos(raiz){
+  $$('.desliza',raiz).forEach(d=>d.addEventListener('scroll',()=>{const q=$('.qualfoto',d.parentElement);if(q)q.textContent=`${Math.round(d.scrollLeft/d.clientWidth)+1}/${d.children.length}`},{passive:true}));
+}
+function avisa(t){const a=$('#aviso');a.textContent=t;a.classList.add('on');clearTimeout(avisa.t);avisa.t=setTimeout(()=>a.classList.remove('on'),2200)}
+
+/* ficha */
+const dlg=$('#ficha');
+function abreFicha(id,empurra=true){
+  const x=todos.get(id);if(!x)return;
+  const li=(t,v)=>v?`<div><dt>${t}</dt><dd>${v}</dd></div>`:'';
+  const casa=x.aba==='ficar';
+  const q=casa?`${x.lat},${x.lng}`:x.maps_busca;
+  const maps=casa&&!x.aprox?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.nome+' '+x.ender)}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+  const linhas=casa?li('Preço',`<b class="num">${rs(x.diaria)}</b> a noite, <span class="num">${rs(x.total)}</span> no total (2 pessoas, 13 a 17/04/2027)`)+li('Nota',`${esc(x.nota)} de ${x.base}, ${x.aval.toLocaleString('pt-BR')} avaliações no ${x.site}`)+li('Praia',esc(x.praia))+li('Tem',esc(x.extra))+li('Café',x.cafe?'Incluído no preço':(x.site==='Airbnb'?'':'Não incluído nesse preço'))+li('Endereço',esc(x.ender))
+   :li('Preço',esc(x.preco))+li('Peçam',esc(x.pedir))+li('Google',x.g?esc(x.g):'')+li('Quando',esc(x.horario))+li('Melhor hora',esc(x.melhor_hora))+li('Duração',esc(x.duracao))+li('De carro',esc(x.como_chegar))+li('Endereço',esc(x.endereco));
+  const cred=casa?`Fotos do anúncio no ${x.site}.`:(x.fotos.some(f=>f.c)?'Fotos: '+x.fotos.filter(f=>f.c).map(f=>`<a href="${esc(f.p)}" target="_blank" rel="noopener">${esc(f.c)}</a>`).join('; ')+'.':'Fotos: Google Maps.');
+  dlg.innerHTML=`<button class="fechar" aria-label="Fechar"><svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg></button>${coracao(id)}<div class="ficha" tabindex="-1">${galeria(x)}</div>
+  <div class="corpo"><p class="tipo">${casa?`${x.rank}º da lista · ${esc(tipoCompleto(x))} · ${esc(x.regiao)}`:`${esc(x.categoria)} · ${esc(x.regiao)}`}</p><h2>${esc(x.nome)}</h2>
+  <p class="texto">${esc(x.detalhe)}</p>${(casa?x.atencao:x.dica)?`<p class="aviso"><b>${casa?'Atenção':'Dica'}:</b> ${esc(casa?x.atencao:x.dica)}</p>`:''}
+  <dl>${linhas}</dl><iframe class="mapa" title="Mapa de ${esc(x.nome)}" loading="lazy" src="https://www.google.com/maps?q=${encodeURIComponent(q)}&z=15&hl=pt-BR&output=embed"></iframe><p class="cred">${cred}</p></div></div>
+  <div class="barra">${casa?`<a class="btn" href="${esc(x.link)}" target="_blank" rel="noopener">Ver no ${x.site}</a>`:(x.site?`<a class="btn" href="${esc(x.site)}" target="_blank" rel="noopener">${/instagram/.test(x.site)?'Instagram':'Site'}</a>`:'')}<a class="btn leve" href="${esc(maps)}" target="_blank" rel="noopener">Abrir no mapa</a></div>`;
+  dlg.style.setProperty('--cor',({ficar:'var(--azul)',praias:'var(--verde)',passear:'var(--vermelho)',comer:'#8a5200'})[x.aba]);
+  ligaFotos(dlg);if(!dlg.open)dlg.showModal();$('.ficha',dlg).focus({preventScroll:true});document.body.classList.add('travado');$('.ficha',dlg).scrollTop=0;
+  if(empurra)history.pushState({ficha:id},'','#ver='+id);
+}
+function fechaFicha(){if(history.state?.ficha)history.back();else{dlg.close()}}
+dlg.addEventListener('close',()=>{document.body.classList.remove('travado');dlg.innerHTML='';});
+dlg.addEventListener('cancel',e=>{e.preventDefault();fechaFicha()});
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.fechar'))fechaFicha()});
+addEventListener('popstate',()=>{if(history.state?.ficha)abreFicha(history.state.ficha,false);else if(dlg.open)dlg.close()});
+
+document.addEventListener('click',async e=>{
+  const s=e.target.closest('[data-salvar]');
+  if(s){const id=s.dataset.salvar,tem=salvos.has(id);tem?salvos.delete(id):salvos.add(id);guarda();
+    $$(`[data-salvar="${id}"]`).forEach(b=>b.setAttribute('aria-pressed',!tem));navega();avisa(tem?'Saiu da lista':'Salvo na lista');if(est.aba==='lista'){const y=scrollY;pinta();scrollTo(0,y)}return}
+  const st=e.target.closest('.seta');
+  if(st){const d=$('.desliza',st.parentElement);d.scrollBy({left:d.clientWidth*(st.classList.contains('prox')?1:-1),behavior:'smooth'});return}
+  const a=e.target.closest('[data-abre]');if(a){abreFicha(a.dataset.abre);return}
+  const i=e.target.closest('[data-ir]');if(i){vai(i.dataset.ir);return}
+  const c=e.target.closest('[data-f]');if(c){est[est.aba][c.dataset.f]=c.dataset.v;refiltra();return}
+  if(e.target.id==='juntar'){recebida.forEach(i=>salvos.add(i));recebida=[];guarda();pinta();avisa('Listas juntas')}
+  if(e.target.id==='limpar'&&confirm('Apagar todos os itens salvos neste aparelho?')){salvos.clear();guarda();pinta()}
+  if(e.target.id==='mandar'){const url=location.href.split('#')[0]+'#lista='+[...salvos].join(',');
+    try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:'Nossa lista de Recife',url})}else{await navigator.clipboard.writeText(url);avisa('Link copiado')}}catch(err){if(err.name!=='AbortError')prompt('Copiem o link:',url)}}
+});
+document.addEventListener('change',e=>{const s=e.target.closest('[data-sel]');if(s){est.ficar[s.dataset.sel]=s.value;refiltra()}});
+function refiltra(){const x=$('.trilho')?.scrollLeft||0;const fixo=$('.filtros').getBoundingClientRect().top<=(innerWidth>=900?61:1);pinta();$('.trilho').scrollLeft=x;
+  if(fixo){const f=$('.filtros');f.style.position='static';const y=f.getBoundingClientRect().top+scrollY-(innerWidth>=900?60:0);f.style.position='';scrollTo(0,y)}}
+
+/* entrada */
+const h=decodeURIComponent(location.hash.slice(1));
+if(h.startsWith('lista=')){recebida=h.slice(6).split(',').filter(i=>todos.has(i));est.aba='lista'}
+else if(telas[h])est.aba=h;
+const ver=h.startsWith('ver=')&&todos.get(h.slice(4));if(ver)est.aba=ver.aba;
+pinta();
+if(ver){history.replaceState(null,'','#'+ver.aba);abreFicha(ver.id)}
+else if(est.aba==='lista')scrollTo(0,topoTela());
+</script>
+</body>
+</html>
