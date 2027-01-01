@@ -246,7 +246,7 @@ let salvos=new Set();
 try{salvos=new Set(JSON.parse(localStorage.getItem('recife-salvos')||'[]').filter(i=>todos.has(i)))}catch{}
 const guarda=()=>{try{localStorage.setItem('recife-salvos',JSON.stringify([...salvos]))}catch{}};
 let recebida=[];
-const est={aba:'ficar',ficar:{tipo:'Todos',regiao:'Recife e Olinda',ordem:'rank'},praias:{cat:'Todos'},passear:{cat:'Todos'},comer:{cat:'Todos'}};
+const est={aba:'ficar',ficar:{tipo:'Todos',regiao:'Recife e Olinda',ordem:'rank',teto:''},praias:{cat:'Todos'},passear:{cat:'Todos'},comer:{cat:'Todos'}};
 const rolagem={};
 
 const coracao=id=>`<button class="salvar" data-salvar="${id}" aria-pressed="${salvos.has(id)}" aria-label="Salvar na nossa lista">${svg('lista')}</button>`;
@@ -271,15 +271,17 @@ const chip=(g,v,on)=>`<button class="chip" data-f="${g}" data-v="${esc(v)}" aria
 function telaFicar(){
   const f=est.ficar;
   let l=hosp.filter(x=>(f.tipo==='Todos'||(f.tipo==='Airbnb'?x.site==='Airbnb':f.tipo==='Hotel'?x.tipo==='Hotel':/Pousada|Hostel/.test(x.tipo)))
-    &&(f.regiao==='Todas as regiões'||(f.regiao==='Recife e Olinda'?x.regiao!=='Porto de Galinhas':x.regiao===f.regiao)));
+    &&(f.regiao==='Todas as regiões'||(f.regiao==='Recife e Olinda'?x.regiao!=='Porto de Galinhas':x.regiao===f.regiao))
+    &&(!f.teto||x.diaria<=200));
   if(f.ordem==='preco')l=[...l].sort((a,b)=>a.total-b.total);
   if(f.ordem==='nota')l=[...l].sort((a,b)=>nota10(b)-nota10(a));
   const op=(v,t)=>`<option value="${v}" ${f.ordem===v?'selected':''}>${t}</option>`;
-  const regs=['Recife e Olinda','Boa Viagem','Pina','Recife Antigo','Olinda','Porto de Galinhas','Todas as regiões'];
+  const regs=['Recife e Olinda','Boa Viagem','Pina','Recife Antigo','Olinda','Outros bairros','Porto de Galinhas','Todas as regiões'];
   const pal=window.DADOS.palpites.map(([id,t])=>{const x=todos.get(id);return `<button data-abre="${id}">${img(x.fotos[0],'')}<span><small>${esc(t)}</small><b>${esc(x.nome)}</b></span><span class="num">${rs(x.diaria)}</span></button>`}).join('');
-  return `<div class="miolo cab"><h2>Onde ficar</h2><p>Em ordem de preferência: pesei localização, nota dos hóspedes, fotos e preço. Para praia e passeio juntos, Boa Viagem e Pina são a melhor base.</p><div class="palpites">${pal}</div></div>
+  return `<div class="miolo cab"><h2>Onde ficar</h2><p>Em ordem de preferência: pesei localização, nota dos hóspedes, fotos e preço. Para praia e passeio juntos, Boa Viagem e Pina são a melhor base. Para gastar menos, toquem em “Até R$ 200”: ficam a alguns minutos a pé da praia ou em outros bairros.</p><div class="palpites">${pal}</div></div>
   <div class="filtros"><div class="miolo"><div class="trilho">
   <select class="chip" data-sel="regiao" aria-label="Região">${regs.map(r=>`<option ${r===f.regiao?'selected':''}>${r}</option>`).join('')}</select>
+  ${chip('teto','Até R$ 200',!!f.teto)}<span class="sep"></span>
   ${['Todos','Hotel','Airbnb','Pousada e hostel'].map(v=>chip('tipo',v,f.tipo===v)).join('')}<span class="sep"></span>
   <select class="chip" data-sel="ordem" aria-label="Ordenar">${op('rank','Minha ordem')}${op('preco','Mais barato')}${op('nota','Melhor nota')}</select></div></div></div>
   <div class="miolo"><p class="conta">${l.length} ${l.length===1?'opção':'opções'}</p><div class="casas">${l.map(cartaoCasa).join('')||'<p class="vazio">Nada com esse filtro. Troquem a região ou o tipo.</p>'}</div></div>`;
@@ -362,7 +364,7 @@ document.addEventListener('click',async e=>{
   if(st){const d=$('.desliza',st.parentElement);d.scrollBy({left:d.clientWidth*(st.classList.contains('prox')?1:-1),behavior:'smooth'});return}
   const a=e.target.closest('[data-abre]');if(a){abreFicha(a.dataset.abre);return}
   const i=e.target.closest('[data-ir]');if(i){vai(i.dataset.ir);return}
-  const c=e.target.closest('[data-f]');if(c){est[est.aba][c.dataset.f]=c.dataset.v;refiltra();return}
+  const c=e.target.closest('[data-f]');if(c){const g=c.dataset.f;est[est.aba][g]=g==='teto'&&est.ficar.teto?'':c.dataset.v;refiltra();return}
   if(e.target.id==='juntar'){recebida.forEach(i=>salvos.add(i));recebida=[];guarda();pinta();avisa('Listas juntas')}
   if(e.target.id==='limpar'&&confirm('Apagar todos os itens salvos neste aparelho?')){salvos.clear();guarda();pinta()}
   if(e.target.id==='mandar'){const url=location.href.split('#')[0]+'#lista='+[...salvos].join(',');
